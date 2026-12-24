@@ -1,0 +1,15 @@
+name: University Website CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  test-website:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get Website Code
+        uses: actions/checkout@v6
+      - name: Check Website File
+        run: test -f index.html
+      - name: Test HTML Content
+        run: grep -q "<h1>University Portal</h1>" index.html
